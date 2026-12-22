@@ -1,0 +1,41 @@
+/* Colors, fonts and sizes match the app's src/constants/theme.ts */
+@font-face { font-family: 'League Gothic'; src: url(/fonts/LeagueGothic_400Regular.ttf); font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url(/fonts/PlusJakartaSans_400Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url(/fonts/PlusJakartaSans_600SemiBold.ttf); font-weight: 600; font-display: swap; }
+
+:root { --white: #ffffff; --dark: #0d0c4b; --body: #cdd1d3; --card: #2d485f; --bg: #539aba; --green: #38e9a8; --line: #698d9e; }
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--dark); font: 1rem/1.55 'Plus Jakarta Sans', system-ui, sans-serif; overflow-wrap: break-word; }
+header, main, footer { max-width: 45rem; margin: 0 auto; padding: 0 1.5rem; }
+header { display: flex; align-items: center; justify-content: center; padding-top: 1.5rem; }
+.logo { position: relative; width: 57px; height: 44px; overflow: hidden; flex: none; }
+/* The app's crop of the square logo file */
+.logo img { position: absolute; width: 207.25%; height: 266.92%; left: -51.27%; top: -82.7%; }
+.wordmark { font: italic 900 2.25rem/1.2 system-ui, sans-serif; }
+h1 { font: 400 3rem/1 'League Gothic', sans-serif; letter-spacing: .01em; text-transform: uppercase; margin-top: 2rem; }
+.date { font-weight: 600; margin: .5rem 0 1.25rem; }
+section { background: var(--card); color: var(--body); border-radius: 24px; padding: 1.25rem; margin-bottom: 1.125rem; }
+section > * + * { margin-top: .75rem; }
+h2 { font: 400 1.75rem/1.1 'League Gothic', sans-serif; letter-spacing: .004em; text-transform: uppercase; color: var(--white); }
+strong, th { color: var(--white); font-weight: 600; }
+ul { padding-left: 1.25rem; }
+li + li { margin-top: .5rem; }
+section a { color: var(--green); }
+footer { padding-bottom: 2.5rem; text-align: center; }
+footer a { color: var(--dark); font-weight: 600; display: inline-block; padding: .75rem; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9375rem; }
+th, td { padding: .75rem .75rem .75rem 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+tr:last-child > * { border-bottom: 0; }
+
+@media (max-width: 40rem) {
+  table, tbody, tr, th, td { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  th, td { border: 0; padding: 0; }
+  tr { padding: .875rem 0; border-bottom: 1px solid var(--line); }
+  tr:last-child { border-bottom: 0; padding-bottom: 0; }
+  td { margin-top: .375rem; }
+  td::before { content: attr(data-label) ': '; color: var(--white); font-weight: 600; }
+}
